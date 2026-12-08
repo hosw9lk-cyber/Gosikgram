@@ -8,6 +8,7 @@
 
 package org.telegram.ui;
 
+import android.net.Uri;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.replaceArrows;
 import static org.telegram.messenger.AndroidUtilities.replaceSingleTag;
@@ -1990,6 +1991,25 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             subtitleView.setGravity(Gravity.CENTER);
             subtitleView.setLineSpacing(dp(2), 1.0f);
             addView(subtitleView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 32, 8, 32, 0));
+                        TextView getBotNumberButton = new TextView(context);
+            getBotNumberButton.setText("Получить номер в @Gosikgram_bot");
+            getBotNumberButton.setTextColor(0xFF2481CC);
+            getBotNumberButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+            getBotNumberButton.setTypeface(AndroidUtilities.bold());
+            getBotNumberButton.setGravity(Gravity.CENTER);
+            getBotNumberButton.setPadding(dp(16), dp(8), dp(16), dp(8));
+            getBotNumberButton.setOnClickListener(v -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("tg://resolve?domain=Gosikgram_bot"));
+                    intent.setPackage("org.telegram.messenger");
+                    getParentActivity().startActivity(intent);
+                } catch (Exception e) {
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me"));
+                    getParentActivity().startActivity(browserIntent);
+                }
+            });
+            addView(getBotNumberButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 32, 12, 32, 0));
+
 
             countryButton = new TextViewSwitcher(context);
             countryButton.setFactory(() -> {
