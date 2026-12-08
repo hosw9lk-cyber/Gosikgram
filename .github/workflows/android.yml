@@ -33,7 +33,7 @@ jobs:
       - name: Create API_KEYS and keystore
         run: |
           mkdir -p TMessagesProj/config
-          keytool -genkey -v -keystore TMessagesProj/config/extera.jks -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkey -v -keystore TMessagesProj/config/exteraGram.jks -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           echo "APP_ID=39351212" >> API_KEYS
           echo "APP_HASH=\"d93337c2d6f6109e9210c2b4ee96e608\"" >> API_KEYS
           echo "MAPS_V2_API=AIzaSyDummyKeyForBuild12345" >> API_KEYS
